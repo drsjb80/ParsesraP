@@ -1,0 +1,8 @@
+--style=bsd
+--indent-classes
+--indent-switches
+--pad-oper
+--keep-one-line-statements
+--break-blocks
+--pad-first-paren-out
+--convert-tabs
