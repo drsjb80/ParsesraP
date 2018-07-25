@@ -1,100 +1,70 @@
-/*
-Websites referred
-http://www.gnu.org/software/libc/manual/html_node/index.html#toc-Signal-Handling-1
-https://linux.die.net/man/2/sigaction
-
-I don't believe I have the fork and execl running properly as the program
-hangs at execl. Because of this I am unsure if any of the code is functioning properly.
-I plan to come by your office before class on monday.
-*/
+//
+// Created by Francisco Duran on 6/12/18.
+//
 #include <unistd.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <signal.h>
-#include <errno.h>
-#include <stdlib.h>
-#include <stdio.h>
+#include <wait.h>
 #include <assert.h>
+#include <errno.h>
+#include <stdio.h>
+#include <signal.h>
 
-void handler_1 (int signum) {
-	assert(signum == SIGUSR1);
-	printf("\nFirst signal recieved");
-	}
-void handler_2 (int signum) {
-	assert(signum == SIGUSR2);
-	printf("\nSecond signal recieved");
-	}
-void handler_3 (int signum) {
-	assert(signum == SIGTRAP);
-	printf("\nThird signal recieved");
-	exit(0);
-	}
+void handler(int signum)
+{
+    //if else statements for the signals passed
+    if (signum == SIGILL) {
+        assert(write(1, "SIGILL: Illegal Instruction\n", 28) >= 0);
+    } else if (signum == SIGPIPE) {
+        assert(write(1, "SIGPIPE: Broken pipe: write to pipe with no readers\n", 52) >= 0);
+    } else if (signum == SIGTERM) {
+        assert(write(1, "SIGTERM: Termination signal\n", 28) >= 0);
+    } else if (signum == SIGFPE){
+        assert(write(1, "SIGFPE: Floating-point exception\n", 33) >= 0);
+    } else {
+        assert(write(1, "Should definitely not be here\n", 30) >= 0);
+    }
+}
 
-int main( int argc, char *argv[]){
-  int                          error_number, status,ppid;
-  pid_t                        parent_id, child_id;
-  struct sigaction     	       action_1, action_2, action_3;
-  
-  parent_id = getpid();
-  ppid = parent_id;
+int main() {
 
-//Sigaction structure for the first handler   
-  struct sigaction *s_action = &action_1; 
-  s_action->sa_handler = handler_1;
-  error_number = sigemptyset (&action_1.sa_mask);
-  if (error_number < 0){
-    printf ("\nError in call: sigemptyset");
-    perror("sigemptyset");
-    exit (EXIT_FAILURE);
+    assert(printf("The following are signals:\n") > 0);
+
+    struct sigaction action;
+    action.sa_handler = handler;
+    sigemptyset (&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+
+    assert (sigaction (SIGILL, &action, NULL) == 0);
+    assert (sigaction (SIGPIPE, &action, NULL) == 0);
+    assert (sigaction (SIGTERM, &action, NULL) == 0);
+    assert (sigaction (SIGFPE, &action, NULL) == 0);
+
+    pid_t child;
+    child = fork();
+
+    if(child == 0)          // Child Process
+    {
+        errno = 0;
+
+        int execlCheck = execl("/home/francisco/CLionProjects/OS_HW_2_Child/cmake-build-debug/OS_HW_2_Child",
+                               "OS_HW_2_Child", "3", NULL);
+
+        assert(execlCheck > 0);
+        perror("execl error");
+
     }
-  s_action->sa_flags = SA_RESTART;
-  
-//Sigaction structure for the second handler  
-  *s_action = action_2; 
-  s_action->sa_handler = handler_2;
-  error_number = sigemptyset (&action_2.sa_mask);
-  if (error_number < 0){
-    printf ("\nError in call: sigemptyset");
-    perror("sigemptyset");
-    exit (EXIT_FAILURE);
+    else if( child == -1)   // fork() error check
+    {
+        perror("fork() error");
     }
-  s_action->sa_flags = SA_RESTART;
-  
-//Sigaction structure for the third handler
-  *s_action = action_3; 
-  s_action->sa_handler = handler_3;
-  error_number = sigemptyset (&action_3.sa_mask);
-  if (error_number < 0){
-    printf ("\nError in call: sigemptyset");
-    perror("sigemptyset");
-    exit (EXIT_FAILURE);
+    else                    // Parent Process
+    {
+        int status;
+        wait(&status);
+
+        if (WIFEXITED(status))
+        {
+            assert(printf("Process childID: %d exited with status: %d\n", child, WEXITSTATUS(status)) > 0);
+        }
     }
-  s_action->sa_flags = SA_RESTART;  
-  
-//Fork a child process
-  child_id = fork();
-  if (child_id < 0){
-      perror("fork");
-      printf("\nChild is stillborn");
-      exit(EXIT_FAILURE);
-  }
-  
-  else if(child_id == 0){
-	child_id = getpid();
-	printf("\nChild PID: %d\n", child_id);
-	printf("\nParent PID: %d\n", parent_id);
-	printf("\nCall successful... ");
-	execl("./child","child",ppid , NULL);
-	}
-	
-  else{
-	parent_id = waitpid(child_id, &status, WNOHANG);
-	if(parent_id < 0){
-		printf("\nWait failed");
-		perror("waitpid");
-		exit(EXIT_FAILURE);
-		}
-	}
-  
-  return 0;
+    return 0;
 }
