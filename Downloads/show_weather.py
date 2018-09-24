@@ -20,8 +20,11 @@ def sort_by_yearmonthday(item):
     # if printing_okay == 1:
     #    print("sort_by_year_monthday", s)
     #    printing_okay += 1
-
-    sort_key = item[0] + item[0] + item[2]
+    # print(item[0])
+    # print(item[1])
+    # print(item[2])
+    # print(item[0] + item[1].rjust(2, "0") + item[2].rjust(2, "0"))
+    sort_key = item[0] + item[1].rjust(2, "0") + item[2].rjust(2, "0")
     return sort_key
 
 
@@ -31,6 +34,8 @@ def sortedd_file(file_to_sort):
     with open(file_to_sort) as f:
         for line in f:
             if line[0] == " ":
+                continue
+            elif line.strip() == "":
                 continue
             else:
                 line_split = re.split('\s{2,}', line.strip())
@@ -47,7 +52,7 @@ def sortedd_file(file_to_sort):
         # lines = [map(float, s) for line in s]
         # lines = list(sorted(s, key=lambda word: list(map(int, s[0:3]))))
 
-        lines = list(sorted(s, key=lambda word: int(word[0] + word[1] + word[2])))
+        lines = list(sorted(s, key=sort_by_yearmonthday))
 
         # reader = csv.reader(f, delimiter='\t')
 #    pprint(sorted(reader, key=sort_by_datetime))
