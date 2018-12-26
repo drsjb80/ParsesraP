@@ -3,13 +3,6 @@ from socket import *
 from threading import Thread
 import time
 
-LOGGING = 1
-
-def log(s):
-    if LOGGING:
-        print('%s:%s' % (time.ctime(), s))
-        sys.stdout.flush()
-
 class PipeThread(Thread):
     def __init__(self, source, sink):
         Thread.__init__(self)
@@ -29,26 +22,26 @@ class PipeThread(Thread):
         self.source.close()
         self.sink.close()
 
-        log('%s terminating' % self)
-
 class Pinhole(Thread):
-    def __init__(self, sourceIP, sourceport, sinkIP, sinkport):
+    def __init__(self, source_IP, source_port, sink_IP, sink_port):
         Thread.__init__(self)
 
-        self.sinkIP = sinkIP
-        self.sinkport = sinkport
+        self.sink_IP = sink_IP
+        self.sink_port = sink_port
 
         self.sourcesock = socket(AF_INET, SOCK_STREAM)
-        self.sourcesock.bind((sourceIP, sourceport))
+        self.sourcesock.bind((source_IP, source_port))
         self.sourcesock.listen(5)
 
     def run(self):
         while 1:
-            newsock, address = self.sourcesock.accept()
-            fwd = socket(AF_INET, SOCK_STREAM)
-            fwd.connect((self.sinkIP, self.sinkport))
-            PipeThread(newsock, fwd).start()
-            PipeThread(fwd, newsock).start()
+            source, address = self.sourcesock.accept()
+
+            sink = socket(AF_INET, SOCK_STREAM)
+            sink.connect((self.sink_IP, self.sink_port))
+
+            PipeThread(source, sink).start()
+            PipeThread(sink, source).start()
 
 print('Starting Pinhole')
 
