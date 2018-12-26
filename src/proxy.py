@@ -4,10 +4,11 @@ from threading import Thread
 import time
 
 class PipeThread(Thread):
-    def __init__(self, source, sink):
+    def __init__(self, source, sink, capture):
         Thread.__init__(self)
         self.source = source
         self.sink = sink
+        self.capture = capture
 
     def run(self):
         while 1:
@@ -15,6 +16,8 @@ class PipeThread(Thread):
                 data = self.source.recv(4096)
                 if not data:
                     break
+                if self.capture:
+                    print(data)
                 self.sink.sendall(data)
             except:
                 break
@@ -22,28 +25,18 @@ class PipeThread(Thread):
         self.source.close()
         self.sink.close()
 
-class Pinhole(Thread):
-    def __init__(self, source_IP, source_port, sink_IP, sink_port):
-        Thread.__init__(self)
+sourcesock = socket(AF_INET, SOCK_STREAM)
+sourcesock.bind(('localhost', 5007))
+sourcesock.listen(5)
 
-        self.sink_IP = sink_IP
-        self.sink_port = sink_port
+while 1:
+    try:
+        source, address = sourcesock.accept()
 
-        self.sourcesock = socket(AF_INET, SOCK_STREAM)
-        self.sourcesock.bind((source_IP, source_port))
-        self.sourcesock.listen(5)
+        sink = socket(AF_INET, SOCK_STREAM)
+        sink.connect(('localhost', 8000))
 
-    def run(self):
-        while 1:
-            source, address = self.sourcesock.accept()
-
-            sink = socket(AF_INET, SOCK_STREAM)
-            sink.connect((self.sink_IP, self.sink_port))
-
-            PipeThread(source, sink).start()
-            PipeThread(sink, source).start()
-
-print('Starting Pinhole')
-
-# from port tohost toport
-Pinhole('localhost', 5007, 'localhost', 8000).start()
+        PipeThread(source, sink, True).start()
+        PipeThread(sink, source, False).start()
+    except:
+        break
