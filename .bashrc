@@ -64,7 +64,6 @@ alias potm='wget -q -O - http://www.moongiant.com/phase/today/ | grep "Moon Age"
 
 alias green="find . -name '*.gif' -exec dirname '{}' ';' | uniq | xargs ~/bin/finder_colors.py green"
 
-
 function best() { agrep -B $@ /usr/share/dict/words }
 
 function unzipper ()
@@ -82,17 +81,6 @@ alias ut='python3 -m unittest'
 alias be='bundle exec'
 alias beep='echo -n ""'
 alias utime='date -r'
-alias msud='cd ~/Documents/MSUD'
-alias 2018='cd ~/Documents/MSUD/2018'
-alias summer='cd ~/Documents/MSUD/2018/Summer'
-alias fall='cd ~/Documents/MSUD/2018/Fall'
-alias 2050='cd ~/Documents/MSUD/2018/Summer/CS2050'
-alias 3600='cd ~/Documents/MSUD/2018/Summer/CS3600'
-alias 3250='cd ~/Documents/MSUD/2018/Fall/CS3250'
-alias 390P='cd ~/Documents/MSUD/2018/Fall/CS390P'
-alias 4360='cd ~/Documents/MSUD/2018/Fall/CS4360'
-alias 4585='cd ~/Documents/DU/4585'
-alias remove_me='sed -e "/start remove me/,/end remove me/d" -e "/remove me/d"'
 
 alias mcd='cd ../../../../../../..'
 
@@ -119,8 +107,6 @@ alias ntpstat='ntpdc -c peers'
 alias epoch='date -r'
 alias ch=choice
 alias randompass='openssl rand -base64 12'
-
-alias xmerge="xauth merge ~beaty.Xauthority"
 
 function addcom () {
     for i in $*
@@ -153,8 +139,6 @@ function docxgrep () {
     done
 }
 
-
- 
 export EDITOR=vi
 export PYTHONSTARTUP=~/.pythonrc
 
