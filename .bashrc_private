@@ -3,15 +3,19 @@ export BASHRC_PRIVATE=YES
 
 export HOMEBREW_GITHUB_API_TOKEN=0da20e43553f06268c983801057d733a7230a378
 
+alias acm='cd ~/Documents/MSUD/ACM'
 alias msud='cd ~/Documents/MSUD'
-alias 2018='cd ~/Documents/MSUD/2018'
-alias summer='cd ~/Documents/MSUD/2018/Summer'
-alias fall='cd ~/Documents/MSUD/2018/Fall'
-alias 2050='cd ~/Documents/MSUD/2018/Summer/CS2050'
-alias 3600='cd ~/Documents/MSUD/2018/Summer/CS3600'
-alias 3250='cd ~/Documents/MSUD/2018/Fall/CS3250'
-alias 390P='cd ~/Documents/MSUD/2018/Fall/CS390P'
-alias 4360='cd ~/Documents/MSUD/2018/Fall/CS4360'
+alias classes='cd ~/Documents/MSUD/Classes'
+alias cs='cd ~/Documents/MSUD/Classes/CS'
+alias 2019='cd ~/Documents/MSUD/Classes/2019'
+alias summer='cd ~/Documents/MSUD/Classes/2018/Summer'
+alias fall='cd ~/Documents/MSUD/Classes/2018/Fall'
+alias spring='cd ~/Documents/MSUD/Classes/2019/Spring'
+alias summer='cd ~/Documents/MSUD/Classes/2019/Summer'
+alias 3250='cd ~/Documents/MSUD/Classes/2019/Summer/3250'
+alias 3600='cd ~/Documents/MSUD/Classes/2019/Summer/3600'
+alias 390V='cd ~/Documents/MSUD/Classes/2019/Spring/390V'
+alias 4360='cd ~/Documents/MSUD/Classes/2019/Spring/4360'
 alias 4585='cd ~/Documents/DU/4585'
 alias remove_me='sed -e "/start remove me/,/end remove me/d" -e "/remove me/d"'
 alias itasca='ssh -YC -D 1080 coloradmin@vpn.itascadenver.com'
@@ -26,3 +30,5 @@ alias unstealth='sudo ifconfig en1 lladdr a4:5e:60:e8:b9:05'
 alias replican="java -jar ~/src/REplican/REplican-1.5.1.jar --UserAgent='Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:24.0) Gecko/20100101 Firefox/24.0'"
 alias rot='mv Best Best-`date "+%Y-%m-%d"`; mv BestGifs BestGifs-`date "+%Y-%m-%d"`; mkdir Best BestGifs'
 alias jrsst='java -jar ~/src/JRSST/JRSST-*[0-9].jar --lowerright --loglevel=SEVERE --quick_init --undecorated=TRUE --fix_html --init=file:/Users/beatys/Dropbox/jrsst &'
+
+alias fourwinds='echo  bjacob17 Y6Yv2YTkse'

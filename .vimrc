@@ -1,15 +1,21 @@
-syn on
-set	background=dark
-set	ru nocp sc wmnu bg=light
-set	ai autowrite ignorecase nowarn nowrapscan
-set	redraw sm wm=5
-" set smartindent
+syntax on
+set	ruler nocompatible showcmd wildmenu bg=light
+set	autowrite ignorecase nowarn nowrapscan
+set	autoindent smartindent textwidth=72
 set tabstop=4
 set shiftwidth=4
 set expandtab
 :setlocal foldmethod=marker
 
 set comments+=s:/*,m:**,ex:*/
+
+filetype off
+set rtp+=~/.vim/bundle/Vundle.vim
+call vundle#begin()
+Plugin 'VundleVim/Vundle.vim'
+Plugin 'YouCompleteMe'
+call vundle#end()
+filetype plugin indent on
 
 map	@A	yWPa Bi<a href="Ea">
 map	@co	:! co -l %
