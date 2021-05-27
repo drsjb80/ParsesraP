@@ -1,22 +1,42 @@
-if [ "$BASHRC_PRIVATE" == "YES" ]; then return; fi
+if [[ "$BASHRC_PRIVATE" == "YES" ]]; then return; fi
 export BASHRC_PRIVATE=YES
+echo "Starting .bashrc_private"
 
-export HOMEBREW_GITHUB_API_TOKEN=0da20e43553f06268c983801057d733a7230a378
 
-alias acm='cd ~/Documents/MSUD/ACM'
-alias msud='cd ~/Documents/MSUD'
-alias classes='cd ~/Documents/MSUD/Classes'
-alias cs='cd ~/Documents/MSUD/Classes/CS'
-alias 2019='cd ~/Documents/MSUD/Classes/2019'
-alias summer='cd ~/Documents/MSUD/Classes/2018/Summer'
-alias fall='cd ~/Documents/MSUD/Classes/2018/Fall'
-alias spring='cd ~/Documents/MSUD/Classes/2019/Spring'
-alias summer='cd ~/Documents/MSUD/Classes/2019/Summer'
-alias 3250='cd ~/Documents/MSUD/Classes/2019/Summer/3250'
-alias 3600='cd ~/Documents/MSUD/Classes/2019/Summer/3600'
-alias 390V='cd ~/Documents/MSUD/Classes/2019/Spring/390V'
-alias 4360='cd ~/Documents/MSUD/Classes/2019/Spring/4360'
-alias 4585='cd ~/Documents/DU/4585'
+export HOMEBREW_GITHUB_API_TOKEN=d423eb9c51353d012bd680ec446b7b6abc3851df
+
+MSUD='~/Documents/MSUD'
+alias msud="cd ${MSUD}"
+alias acm="cd ${MSUD}/ACM"
+alias chair="cd ${MSUD}/Chair"
+alias classes="cd ${MSUD}/Classes"
+alias cs="cd ${MSUD}/Classes/CS"
+classes='/Users/stevebeaty/Documents/MSUD/Classes'
+lastyear="${classes}/2020"
+thisyear="${classes}/2021"
+thissemester='Spring'
+alias 2020="cd ${lastyear}"
+alias 2021="cd ${thisyear}"
+alias 3250="cd ${thisyear}/${thissemester}/3250"
+alias 4360="cd ${thisyear}/${thissemester}/4360"
+
+export AMO_JWT_ISSUER=user:5643242:957
+export AMO_JWT_SECRET=86e936e2c09b683e0257d7a10855dba06e78fd9e5952ba616326f17e080e8b0b
+
+alias prsst='python3 /Users/stevebeaty/src/PRSST/prsst/main.py &'
+
+alias runrails="bundle install && yarn install --check-files && rails db:migrate && rails server"
+alias rrmyseeds="bundle install && yarn install --check-files && rails db:migrate && \cp -f ~/seeds.rb db && rails db:seed && rails server"
+alias rrseedless="bundle install && yarn install --check-files && rails db:migrate && rails db:seed && rails server"
+
+alias ar='AutoRaise -5'
+alias noar='pkill AutoRaise'
+
+alias killuber='killall Übersicht.app'
+alias fall="cd ${thisyear}/Fall"
+alias spring="cd ${thisyear}/Spring"
+alias summer="cd ${thisyear}/Summer"
+
 alias remove_me='sed -e "/start remove me/,/end remove me/d" -e "/remove me/d"'
 alias itasca='ssh -YC -D 1080 coloradmin@vpn.itascadenver.com'
 alias itasocks='ssh -vvv -YC -D 1080 coloradmin@vpn.itascadenver.com'
@@ -29,6 +49,12 @@ alias stealth='sudo ifconfig en0 lladdr 00:11:22:33:44:55'
 alias unstealth='sudo ifconfig en1 lladdr a4:5e:60:e8:b9:05'
 alias replican="java -jar ~/src/REplican/REplican-1.5.1.jar --UserAgent='Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:24.0) Gecko/20100101 Firefox/24.0'"
 alias rot='mv Best Best-`date "+%Y-%m-%d"`; mv BestGifs BestGifs-`date "+%Y-%m-%d"`; mkdir Best BestGifs'
-alias jrsst='java -jar ~/src/JRSST/JRSST-*[0-9].jar --lowerright --loglevel=SEVERE --quick_init --undecorated=TRUE --fix_html --init=file:/Users/beatys/Dropbox/jrsst &'
+alias jrsst='java -jar ~/src/JRSST/target/JRSST-1.0-SNAPSHOT.jar --lowerright --fix_html --quick_init --undecorated=TRUE --init=file:/Users/stevebeaty/Dropbox/jrsst &'
+
+alias audacity='/Applications/Audacity.app/Contents/MacOS/Audacity'
 
 alias fourwinds='echo  bjacob17 Y6Yv2YTkse'
+
+echo "Done with .bashrc_private"
+
+# eval "$(nodenv init -)"
