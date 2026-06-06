@@ -1,0 +1,67 @@
+/*
+** Example grammar from the ParsesraP paper:
+** A simplified EDIF "acload" construct for loading
+** min/nominal/max values in electronic circuit design.
+*/
+
+(int *) acload : "(" opt_white_space "acload" white_space minomax
+                 opt_white_space ")"
+<
+    /* input action: return the parsed min/nominal/max array */
+    $$ = $5;
+>
+<
+    /* output action: forward the array to minomax for formatting */
+    $5 = $$;
+>
+
+(int *) minomax : "(" opt_white_space "minomax" white_space number
+                  white_space number white_space number opt_white_space ")"
+<
+    /* input action: allocate array and store three integers */
+    $$ = malloc(3 * sizeof(int));
+    $$[0] = $5;
+    $$[1] = $7;
+    $$[2] = $9;
+>
+<
+    /* output action: unpack the array into the three number slots */
+    $5 = $$[0];
+    $7 = $$[1];
+    $9 = $$[2];
+>
+
+/* rule 'number' has two alternatives: integer or exponential notation */
+(int) number : integer <> <>
+             | e <> <>
+
+/* integer terminal: string of digits converted to int */
+(int) integer : '[0-9]+'
+<
+    /* input action: convert string to integer via atoi */
+    $$ = atoi($1);
+>
+<
+    /* output action: format integer as string */
+    $1 = malloc(10);
+    sprintf($1, "%d", $$);
+>
+
+/* exponential form: (e base exponent) */
+(int) e : "(" opt_white_space "e" white_space integer white_space integer
+          opt_white_space ")"
+<
+    /* input action: compute base * 10^exponent */
+    $$ = $5 * (int) exp10((double) $7);
+>
+<
+    /* output action: decompose value into base and exponent */
+    $7 = log10((double) $$);
+    $5 = $$ / exp10((double) $7);
+>
+
+/* optional whitespace: consume nothing on input, output empty string or space */
+(char *) opt_white_space : [ white_space ] <> < $1 = ""; >
+
+/* required whitespace: consume and check, output as-is or default to space */
+(char *) white_space : '[ \t\n]' <> < if (!$$) $1 = " "; else $1 = $$; >
